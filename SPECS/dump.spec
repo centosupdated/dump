@@ -5,7 +5,7 @@ Summary: Programs for backing up and restoring ext2/ext3 filesystems
 Name: dump
 Epoch: 1
 Version: 0.4
-Release: 0.23.%{PREVER}%{?dist}
+Release: 0.24.%{PREVER}%{?dist}
 License: BSD
 Group: Applications/Archiving
 URL: http://dump.sourceforge.net/
@@ -26,6 +26,7 @@ Patch1: dump-rh664616.patch
 Patch2: dump-aarch64.patch
 Patch3: dump-rmt-moved-star.patch
 Patch4: dump-restore-rmdir.patch
+Patch5: dump-glibc_xattr.patch
 
 %description
 The dump package contains both dump and restore. Dump examines files
@@ -47,6 +48,7 @@ restoring filesystems after backups.
 %patch2 -p1 -b .aarch64
 %patch3 -p1 -b .rmt-moved-star
 %patch4 -p1 -b .restore-rmdir
+%patch5 -p1 -b .glibc-xattr
 
 for i in THANKS MAINTAINERS COPYRIGHT CHANGES; do
     iconv -f iso-8859-1 -t utf-8  $i -o $i.new
@@ -113,6 +115,9 @@ rm -rf %{buildroot}
 %{_mandir}/man8/rrestore.8*
 
 %changelog
+* Tue Feb 04 2020 Václav Doležal <vdolezal@redhat.com> - 1:0.4-0.24.b44
+- Use xattr functions from libc (#1532558)
+
 * Wed Aug 30 2017 Josef Ridky <jridky@redhat.com> - 1:0.4-0.23.b44
 - fix issue with restoring incremental dump when a directory was removed (#1183264)
 
